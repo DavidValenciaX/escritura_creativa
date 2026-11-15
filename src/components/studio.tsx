@@ -16,6 +16,7 @@ import {
 import {
   defaultAppearance,
   emptyContent,
+  randomAppearance,
   textContent,
   type Document,
   type Notebook,
@@ -42,9 +43,15 @@ const localDoc: Document = {
   created_at: new Date().toISOString(),
 };
 export function LocalPreview() {
+  // Randomize after mounting so server and client render the same markup.
+  const [initial, setInitial] = useState<Document | null>(null);
+  useEffect(() => {
+    setInitial({ ...localDoc, appearance: randomAppearance() });
+  }, []);
+  if (!initial) return null;
   return (
     <WritingEditor
-      initial={localDoc}
+      initial={initial}
       resources={[]}
       localMode
       notebooks={[]}

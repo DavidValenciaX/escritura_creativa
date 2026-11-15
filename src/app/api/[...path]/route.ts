@@ -16,7 +16,7 @@ import {
   resolveLink,
 } from "@/lib/access";
 import {
-  defaultAppearance,
+  randomAppearance,
   draftSchema,
   emptyContent,
   imageIds,
@@ -487,7 +487,7 @@ export async function POST(request: Request, context: Context) {
           .insert({
             owner_id: user.id,
             notebook_id: notebook,
-            appearance: defaultAppearance,
+            appearance: randomAppearance(),
             content: emptyContent,
           })
           .select()

@@ -6,6 +6,9 @@ import {
   family,
   fonts,
   imageIds,
+  inks,
+  papers,
+  randomAppearance,
   recoverySchema,
   referencesResource,
   validateContent,
@@ -199,5 +202,24 @@ describe("untrusted editor content", () => {
         id,
       ),
     ).toBe(true);
+  });
+});
+
+describe("randomAppearance", () => {
+  it("picks valid paper, font and ink from the catalog", () => {
+    for (const r of [0, 0.37, 0.999999]) {
+      const look = randomAppearance(() => r);
+      expect(appearanceSchema.parse(look)).toEqual(look);
+      expect(papers.map((p) => p.key)).toContain(look.paper);
+      expect(fonts.map((f) => f.key)).toContain(look.bodyFont);
+      expect(look.titleFont).toBe(look.bodyFont);
+      expect(inks).toContain(look.ink);
+    }
+  });
+  it("varies between texts", () => {
+    const looks = new Set(
+      Array.from({ length: 50 }, () => JSON.stringify(randomAppearance())),
+    );
+    expect(looks.size).toBeGreaterThan(1);
   });
 });

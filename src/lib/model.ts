@@ -128,6 +128,32 @@ export const defaultAppearance = {
   paragraphSpacingAfter: 1,
   ink: "#34312d",
 };
+// Dark inks that stay legible on every built-in paper.
+export const inks = [
+  "#34312d", // sepia
+  "#1f2a44", // azul noche
+  "#2b3a67", // azul real
+  "#1e4d3a", // verde bosque
+  "#5a1e2c", // burdeos
+  "#4a2c5e", // violeta
+  "#3b2a1a", // café
+  "#222222", // negro
+];
+const pick = <T>(items: readonly T[], random: () => number) =>
+  items[Math.min(items.length - 1, Math.floor(random() * items.length))];
+// A new text starts with a random paper, font and ink.
+export function randomAppearance(
+  random: () => number = Math.random,
+): typeof defaultAppearance {
+  const font = pick(fonts, random).key;
+  return {
+    ...defaultAppearance,
+    paper: pick(papers, random).key,
+    titleFont: font,
+    bodyFont: font,
+    ink: pick(inks, random),
+  };
+}
 export const emptyContent: ContentNode = {
   type: "doc",
   content: [{ type: "paragraph" }],
