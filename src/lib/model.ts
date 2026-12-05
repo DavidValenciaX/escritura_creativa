@@ -40,6 +40,30 @@ export const papers = [
   },
   { key: "lavender", name: "Lavanda", note: "Fondo lavanda con grano fino" },
   { key: "dotted", name: "Punteado", note: "Papel con retícula de puntos" },
+  {
+    key: "washi",
+    name: "Washi",
+    note: "Hoja con cintas washi en las esquinas",
+  },
+  {
+    key: "spiral",
+    name: "Cuaderno de espiral",
+    note: "Hoja rayada con margen y perforaciones",
+  },
+  { key: "herbarium", name: "Herbario", note: "Papel con flores prensadas" },
+  { key: "gingham", name: "Vichy", note: "Tarjeta cosida sobre cuadros vichy" },
+  { key: "celestial", name: "Celeste", note: "Luna y estrellitas doradas" },
+  {
+    key: "postmark",
+    name: "Matasellos",
+    note: "Papel envejecido con sello y matasellos",
+  },
+  {
+    key: "topo",
+    name: "Bitácora de viaje",
+    note: "Curvas de nivel, ruta y brújula",
+  },
+  { key: "ditsy", name: "Florecitas", note: "Marco de florecitas menudas" },
 ];
 export const fonts = [
   {

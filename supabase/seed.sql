@@ -25,5 +25,13 @@ insert into public.resources(kind,name,author,source,license,builtin_key,tags) v
 ('font','Cormorant Garamond','Christian Thalmann','https://fonts.google.com/specimen/Cormorant+Garamond','OFL-1.1','cormorant',array['lectura']),
 ('font','Libre Baskerville','Impallari Type','https://fonts.google.com/specimen/Libre+Baskerville','OFL-1.1','baskerville',array['lectura']),
 ('font','Playfair Display','Claus Eggers Sørensen','https://fonts.google.com/specimen/Playfair+Display','OFL-1.1','playfair',array['clásica']),
-('font','IM Fell English','Igino Marini','https://fonts.google.com/specimen/IM+Fell+English','OFL-1.1','fell',array['antigua'])
+('font','IM Fell English','Igino Marini','https://fonts.google.com/specimen/IM+Fell+English','OFL-1.1','fell',array['antigua']),
+('paper','Washi','Escritura Creativa','Diseño CSS original','CC0','washi',array['scrapbook']),
+('paper','Cuaderno de espiral','Escritura Creativa','Diseño CSS original','CC0','spiral',array['cuaderno']),
+('paper','Herbario','Escritura Creativa','Diseño CSS original','CC0','herbarium',array['botánico']),
+('paper','Vichy','Escritura Creativa','Diseño CSS original','CC0','gingham',array['scrapbook']),
+('paper','Celeste','Escritura Creativa','Diseño CSS original','CC0','celestial',array['journaling']),
+('paper','Matasellos','Escritura Creativa','Diseño CSS original','CC0','postmark',array['carta']),
+('paper','Bitácora de viaje','Escritura Creativa','Diseño CSS original','CC0','topo',array['viaje']),
+('paper','Florecitas','Escritura Creativa','Diseño CSS original','CC0','ditsy',array['scrapbook'])
 on conflict do nothing;
